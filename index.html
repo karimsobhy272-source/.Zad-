@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f5132" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="زاد - ZAAD" />
+  <meta name="description" content="تطبيق زاد (ZAAD) – رفيق رحلتك نحو الأفضل: متابعة العبادات، القرآن، الحفظ، المتون، السلاسل العلمية، والإحصائيات." />
+  <title>ZAAD | زاد – رفيق رحلتك نحو الأفضل</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-light: #198754;
+      --primary-soft: #e9f5ee;
+      --accent: #b8860b;
+      --accent-soft: #fdf6e3;
+      --bg: #f4f7f5;
+      --surface: #ffffff;
+      --surface-alt: #f8faf9;
+      --text: #1b2a24;
+      --text-muted: #5c6f67;
+      --border: #dce5e0;
+      --danger: #b02a37;
+      --danger-soft: #fce8ea;
+      --info: #0d6efd;
+      --info-soft: #e7f1ff;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(15, 81, 50, 0.06);
+      --font: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 84px;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Header */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--primary) 0%, #146c43 100%);
+      color: #fff;
+      padding: 12px 16px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.12);
+    }
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-logo {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      font-weight: 800;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+    .brand h1 { font-size: 1.15rem; font-weight: 800; line-height: 1.2; }
+    .brand p { font-size: 0.75rem; opacity: 0.9; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .date-pill {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+    .btn-install {
+      background: #fff;
+      color: var(--primary);
+      border: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-family: var(--font);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform 0.15s;
+    }
+    .btn-install:active { transform: scale(0.96); }
+
+    /* Main Container */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    .tab-panel { display: none; animation: fadeIn 0.22s ease; }
+    .tab-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Titles */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 18px 0 10px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .section-title {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px dashed var(--border);
+      flex-wrap: wrap;
+    }
+    .card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-info { background: var(--info-soft); color: var(--info); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
+
+    /* Grid Helpers */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+    @media (max-width: 640px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 420px) {
+      .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    /* Form Controls */
+    .field { display: flex; flex-direction: column; gap: 4px; }
+    .field label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: var(--font);
+      font-size: 0.9rem;
+      color: var(--text);
+      background: var(--surface-alt);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--primary-light);
+      background: #fff;
+    }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font);
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-light); }
+    .btn-outline {
+      background: #fff;
+      color: var(--primary);
+      border-color: var(--primary);
+    }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-soft { background: var(--primary-soft); color: var(--primary); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); }
+    .btn-whatsapp { background: #198754; color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 0.78rem; border-radius: 8px; }
+    .btn:disabled, .btn[disabled] {
+      opacity: 0.5;
+      cursor: not-allowed;
+      transform: none;
+      filter: grayscale(0.4);
+    }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+
+    /* Progress Bar */
+    .progress-wrap {
+      width: 100%;
+      height: 10px;
+      background: #e6ece9;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 4px;
+    }
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary-light), var(--primary));
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Check Pills for Ibadat */
+    .habit-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 8px;
+    }
+    .habit-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-alt);
+      cursor: pointer;
+      user-select: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: all 0.15s;
+    }
+    .habit-item.done {
+      background: var(--primary-soft);
+      border-color: var(--primary-light);
+      color: var(--primary);
+    }
+    .circle-check {
+      width: 22px;
+      height: 22px;
+      min-width: 22px;
+      border-radius: 50%;
+      border: 2px solid #9ab0a5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      color: transparent;
+      background: #fff;
+      transition: all 0.15s;
+    }
+    .habit-item.done .circle-check,
+    .circle-check.checked {
+      background: var(--primary-light);
+      border-color: var(--primary-light);
+      color: #fff;
+    }
+
+    /* Review Box for Quran Memorization */
+    .review-box {
+      background: var(--accent-soft);
+      border: 1px solid #ead8a6;
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .review-box h4 {
+      font-size: 0.82rem;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .review-box p {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    /* Archive List */
+    .archive-list {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .archive-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+    }
+    .archive-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 10px;
+      background: var(--primary-soft);
+      border-radius: 8px;
+      font-size: 0.82rem;
+      margin-bottom: 6px;
+    }
+    .archive-empty {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Challenge Table (Series Tab) */
+    .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .challenge-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+      font-size: 0.84rem;
+    }
+    .challenge-table th, .challenge-table td {
+      border: 1px solid var(--border);
+      padding: 9px 8px;
+      vertical-align: middle;
+      text-align: center;
+    }
+    .challenge-table th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 700;
+    }
+    .challenge-table tr:nth-child(even) td { background: var(--surface-alt); }
+    .day-cell { text-align: right !important; min-width: 135px; }
+    .day-name { font-weight: 800; color: var(--primary); font-size: 0.88rem; }
+    .day-date { font-size: 0.74rem; color: var(--text-muted); display: block; }
+    .task-cell-inner {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .task-input {
+      flex: 1;
+      border: 1px solid transparent;
+      background: transparent;
+      font-family: var(--font);
+      font-size: 0.82rem;
+      color: var(--text);
+      padding: 4px 6px;
+      border-radius: 6px;
+      min-width: 90px;
+    }
+    .task-input:focus {
+      background: #fff;
+      border-color: var(--primary-light);
+      outline: none;
+    }
+
+    /* Playlist Cards */
+    .playlist-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .playlist-info h4 { font-size: 0.94rem; color: var(--primary); margin-bottom: 2px; }
+    .playlist-info p { font-size: 0.78rem; color: var(--text-muted); }
+
+    /* Stats Summary */
+    .stat-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.2;
+    }
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Report Preview */
+    .report-preview {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 0.88rem;
+      white-space: pre-wrap;
+      line-height: 1.8;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    /* Calendar Grid */
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+    .cal-head {
+      text-align: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 0;
+    }
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--surface);
+    }
+    .cal-day.today {
+      border: 2px solid var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+    .cal-day.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+    .cal-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      margin-top: 3px;
+      background: var(--primary-light);
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-around;
+      padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+      box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.05);
+    }
+    .nav-btn {
+      flex: 1;
+      background: none;
+      border: none;
+      font-family: var(--font);
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      padding: 6px 4px;
+      border-radius: 10px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      transition: all 0.15s;
+    }
+    .nav-btn span.icon { font-size: 1.2rem; }
+    .nav-btn.active {
+      color: var(--primary);
+      background: var(--primary-soft);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 440px;
+      width: 100%;
+      padding: 20px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    }
+    .modal h3 { color: var(--primary); margin-bottom: 10px; font-size: 1.1rem; }
+    .modal ul { padding-right: 18px; font-size: 0.88rem; margin-bottom: 14px; }
+    .modal li { margin-bottom: 6px; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-20px);
+      background: #1b2a24;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Reminder Banner */
+    .reminder-banner {
+      background: var(--accent-soft);
+      border: 1px solid #ead8a6;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+    .reminder-banner.show { display: flex; }
+
+    /* Print Styles for PDF Report */
+    @media print {
+      body { background: #fff; padding-bottom: 0; }
+      .app-header, .bottom-nav, .no-print, .reminder-banner { display: none !important; }
+      .tab-panel { display: none !important; }
+      #tab-stats { display: block !important; }
+      .card { box-shadow: none; border: 1px solid #ccc; break-inside: avoid; }
+      .report-preview { max-height: none; overflow: visible; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header no-print">
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo">ز</div>
+        <div>
+          <h1>ZAAD | زاد</h1>
+          <p>رفيق رحلتك نحو الأفضل</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="date-pill" id="headerDate">--</div>
+        <button class="btn-install" id="installBtn" onclick="triggerInstall()">📲 تثبيت التطبيق</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Daily WhatsApp Reminder Banner -->
+    <div class="reminder-banner no-print" id="dailyReminderBanner">
+      <span>🔔 حان وقت إرسال تقريرك اليومي عبر واتساب!</span>
+      <div style="display:flex; gap:6px;">
+        <button class="btn btn-whatsapp btn-sm" onclick="sendWhatsApp('daily')">إرسال الآن</button>
+        <button class="btn btn-outline btn-sm" onclick="dismissReminder()">لاحقاً</button>
+      </div>
+    </div>
+
+    <!-- ===================== TAB 1: رحلتي ===================== -->
+    <section id="tab-journey" class="tab-panel active">
+      <!-- العبادات اليومية -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🕌 العبادات اليومية</div>
+          <span class="badge" id="ibadatProgressBadge">0 / 12</span>
+        </div>
+        <div class="habit-grid" id="ibadatGrid"></div>
+        <div class="progress-wrap"><div class="progress-bar" id="ibadatProgressBar" style="width:0%"></div></div>
+      </div>
+
+      <!-- القرآن الكريم (التلاوة والورد) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📖 القرآن الكريم (الورد اليومي)</div>
+          <span class="badge badge-info" id="quranReadBadge">0 صفحة اليوم</span>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>الصفحات اليوم</label>
+            <input type="number" min="0" class="input" id="qrDailyPages" oninput="updateQuranRead()" />
+          </div>
+          <div class="field">
+            <label>إجمالي الصفحات</label>
+            <input type="number" min="0" class="input" id="qrTotalPages" oninput="updateQuranRead()" />
+          </div>
+          <div class="field">
+            <label>عدد الختمات</label>
+            <input type="number" min="0" class="input" id="qrKhatmat" oninput="updateQuranRead()" />
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" onclick="addQuranReadPages(1)">+١ صفحة</button>
+          <button class="btn btn-soft btn-sm" onclick="addQuranReadPages(4)">+٤ صفحات (ربع)</button>
+          <button class="btn btn-soft btn-sm" onclick="addQuranReadPages(20)">+٢٠ صفحة (جزء)</button>
+          <button class="btn btn-danger btn-sm" onclick="resetQuranReadDaily()">تصفير اليوم</button>
+        </div>
+      </div>
+
+      <!-- حفظ القرآن الكريم (الماضي القريب والبعيد) -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🌟 حفظ القرآن الكريم</div>
+          <span class="badge badge-accent" id="qmStatusBadge">وجه يومياً</span>
+        </div>
+        <div class="grid-3">
+          <div class="field">
+            <label>من الصفحة</label>
+            <input type="number" min="1" max="604" class="input" id="qmStartPage" oninput="updateQuranMem()" />
+          </div>
+          <div class="field">
+            <label>إلى الصفحة</label>
+            <input type="number" min="1" max="604" class="input" id="qmEndPage" oninput="updateQuranMem()" />
+          </div>
+          <div class="field">
+            <label>المحفوظ اليوم (وجه)</label>
+            <input type="number" min="1" max="604" class="input" id="qmCurrentPage" oninput="updateQuranMem()" />
+          </div>
+        </div>
+        <div class="grid-2" style="margin-top:10px;">
+          <div class="review-box">
+            <h4>🔁 الماضي القريب (آخر 5 أوجه)</h4>
+            <p id="qmNearReview">--</p>
+          </div>
+          <div class="review-box">
+            <h4>📚 الماضي البعيد (ما قبل القريب)</h4>
+            <p id="qmFarReview">--</p>
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="qmProgressBar" style="width:0%"></div></div>
+        <div class="progress-meta">
+          <span id="qmProgressText">0% مكتمل</span>
+          <span id="qmTodayDoneText"></span>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="completeQuranMemPage()">+ إتمام وجه اليوم</button>
+          <button class="btn btn-outline btn-sm" onclick="prevQuranMemPage()">رجوع وجه</button>
+        </div>
+      </div>
+
+      <!-- حفظ الحديث -->
+      <div class="card" id="card-hadith">
+        <div class="card-header">
+          <div class="card-title">📜 حفظ الحديث النبوي</div>
+          <span class="badge" id="hadithBadge">0%</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>اسم الكتاب / المتن</label>
+            <input type="text" class="input" id="hadithName" placeholder="مثال: الأربعون النووية" oninput="saveTrackerMeta('hadith')" />
+          </div>
+          <div class="field">
+            <label>عدد الأحاديث (الهدف)</label>
+            <input type="number" min="0" class="input" id="hadithGoal" oninput="saveTrackerMeta('hadith')" />
+          </div>
+          <div class="field">
+            <label>المحفوظ الدائم</label>
+            <input type="number" min="0" class="input" id="hadithPerm" oninput="saveTrackerPerm('hadith')" />
+          </div>
+          <div class="field">
+            <label>المحفوظ اليومي</label>
+            <input type="number" min="0" class="input" id="hadithDaily" oninput="saveTrackerDaily('hadith')" />
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="hadithBar" style="width:0%"></div></div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" onclick="incTracker('hadith', 1)">+١ حديث (يومي + دائم)</button>
+          <button class="btn btn-soft btn-sm" onclick="incTracker('hadith', 3)">+٣</button>
+          <button class="btn btn-danger btn-sm" onclick="resetTrackerDaily('hadith')">تصفير اليوم</button>
+          <button class="btn btn-accent btn-sm" id="hadithFinishBtn" onclick="finishTracker('hadith')" disabled>✓ انتهيت من حفظ هذا المتن</button>
+        </div>
+        <div class="archive-list">
+          <div class="archive-title">🏆 الأحاديث والمتون المكتملة (السجل الدائم)</div>
+          <div id="hadithArchive"></div>
+        </div>
+      </div>
+
+      <!-- حفظ المتون الفقهية -->
+      <div class="card" id="card-fiqh">
+        <div class="card-header">
+          <div class="card-title">⚖️ حفظ المتون الفقهية</div>
+          <span class="badge" id="fiqhBadge">0%</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>اسم المتن</label>
+            <input type="text" class="input" id="fiqhName" placeholder="مثال: متن أبي شجاع" oninput="saveTrackerMeta('fiqh')" />
+          </div>
+          <div class="field">
+            <label>عدد الأبيات أو الأسطر</label>
+            <input type="number" min="0" class="input" id="fiqhGoal" oninput="saveTrackerMeta('fiqh')" />
+          </div>
+          <div class="field">
+            <label>المحفوظ الدائم</label>
+            <input type="number" min="0" class="input" id="fiqhPerm" oninput="saveTrackerPerm('fiqh')" />
+          </div>
+          <div class="field">
+            <label>المحفوظ اليومي</label>
+            <input type="number" min="0" class="input" id="fiqhDaily" oninput="saveTrackerDaily('fiqh')" />
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="fiqhBar" style="width:0%"></div></div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" onclick="incTracker('fiqh', 1)">+١ بيت/سطر (يومي + دائم)</button>
+          <button class="btn btn-soft btn-sm" onclick="incTracker('fiqh', 3)">+٣</button>
+          <button class="btn btn-danger btn-sm" onclick="resetTrackerDaily('fiqh')">تصفير اليوم</button>
+          <button class="btn btn-accent btn-sm" id="fiqhFinishBtn" onclick="finishTracker('fiqh')" disabled>✓ انتهيت من حفظ هذا المتن</button>
+        </div>
+        <div class="archive-list">
+          <div class="archive-title">🏆 المتون الفقهية المكتملة (السجل الدائم)</div>
+          <div id="fiqhArchive"></div>
+        </div>
+      </div>
+
+      <!-- حفظ المتون والقصائد الشعرية -->
+      <div class="card" id="card-poetry">
+        <div class="card-header">
+          <div class="card-title">🪶 حفظ المتون والقصائد الشعرية</div>
+          <span class="badge" id="poetryBadge">0%</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>اسم القصيدة</label>
+            <input type="text" class="input" id="poetryName" placeholder="مثال: لامية ابن الوردي" oninput="saveTrackerMeta('poetry')" />
+          </div>
+          <div class="field">
+            <label>عدد الأبيات</label>
+            <input type="number" min="0" class="input" id="poetryGoal" oninput="saveTrackerMeta('poetry')" />
+          </div>
+          <div class="field">
+            <label>المحفوظ الدائم</label>
+            <input type="number" min="0" class="input" id="poetryPerm" oninput="saveTrackerPerm('poetry')" />
+          </div>
+          <div class="field">
+            <label>المحفوظ اليومي</label>
+            <input type="number" min="0" class="input" id="poetryDaily" oninput="saveTrackerDaily('poetry')" />
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="poetryBar" style="width:0%"></div></div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" onclick="incTracker('poetry', 1)">+١ بيت (يومي + دائم)</button>
+          <button class="btn btn-soft btn-sm" onclick="incTracker('poetry', 3)">+٣</button>
+          <button class="btn btn-danger btn-sm" onclick="resetTrackerDaily('poetry')">تصفير اليوم</button>
+          <button class="btn btn-accent btn-sm" id="poetryFinishBtn" onclick="finishTracker('poetry')" disabled>✓ انتهيت من حفظ هذا المتن</button>
+        </div>
+        <div class="archive-list">
+          <div class="archive-title">🏆 القصائد المكتملة (السجل الدائم)</div>
+          <div id="poetryArchive"></div>
+        </div>
+      </div>
+
+      <!-- قراءة الكتب -->
+      <div class="card" id="card-books">
+        <div class="card-header">
+          <div class="card-title">📚 قراءة الكتب</div>
+          <span class="badge badge-info" id="booksBadge">0%</span>
+        </div>
+        <div class="grid-2">
+          <div class="field">
+            <label>اسم الكتاب</label>
+            <input type="text" class="input" id="booksName" placeholder="مثال: الداء والدواء" oninput="saveTrackerMeta('books')" />
+          </div>
+          <div class="field">
+            <label>عدد صفحات الكتاب</label>
+            <input type="number" min="0" class="input" id="booksGoal" oninput="saveTrackerMeta('books')" />
+          </div>
+          <div class="field">
+            <label>القراءة الدائمة</label>
+            <input type="number" min="0" class="input" id="booksPerm" oninput="saveTrackerPerm('books')" />
+          </div>
+          <div class="field">
+            <label>القراءة اليومية</label>
+            <input type="number" min="0" class="input" id="booksDaily" oninput="saveTrackerDaily('books')" />
+          </div>
+        </div>
+        <div class="progress-wrap"><div class="progress-bar" id="booksBar" style="width:0%"></div></div>
+        <div class="btn-row">
+          <button class="btn btn-primary btn-sm" onclick="incTracker('books', 1)">+١ صفحة (يومي + دائم)</button>
+          <button class="btn btn-soft btn-sm" onclick="incTracker('books', 5)">+٥ صفحات</button>
+          <button class="btn btn-danger btn-sm" onclick="resetTrackerDaily('books')">تصفير اليوم</button>
+          <button class="btn btn-accent btn-sm" id="booksFinishBtn" onclick="finishTracker('books')" disabled>✓ انتهيت من قراءة هذا الكتاب</button>
+        </div>
+        <div class="archive-list">
+          <div class="archive-title">🏆 الكتب المقروءة (السجل الدائم)</div>
+          <div id="booksArchive"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 2: سلاسل ===================== -->
+    <section id="tab-series" class="tab-panel">
+      <!-- أسبوع التحدي -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🔥 أسبوع التحدي</div>
+            <p style="font-size:0.78rem; color:var(--text-muted);" id="challengeRangeLabel">السبت 10 رجب (19 ديسمبر 2026)</p>
+          </div>
+          <button class="btn btn-primary btn-sm" onclick="startNewChallengeWeek()">🔄 بداية التحدي من اليوم</button>
+        </div>
+        <div class="table-wrap">
+          <table class="challenge-table">
+            <thead>
+              <tr>
+                <th>اليوم والتاريخ (هجري / ميلادي)</th>
+                <th>مادة علمية 1</th>
+                <th>مادة علمية 2</th>
+                <th>مادة شرعية أو عربية</th>
+              </tr>
+            </thead>
+            <tbody id="challengeBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- المستويات العلمية - المستوى الأول -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">🎓 المستويات العلمية – المستوى الأول</div>
+          <span class="badge badge-accent">الشيخ ابن عثيمين رحمه الله</span>
+        </div>
+        <div id="playlistsContainer"></div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 3: الإحصائيات ===================== -->
+    <section id="tab-stats" class="tab-panel">
+      <div class="grid-4" style="margin-bottom:14px;">
+        <div class="stat-card">
+          <div class="stat-value" id="statIbadat">0%</div>
+          <div class="stat-label">عبادات اليوم</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statChallenge">0/21</div>
+          <div class="stat-label">أسبوع التحدي</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statQuranPages">0</div>
+          <div class="stat-label">صفحات القرآن</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-value" id="statArchived">0</div>
+          <div class="stat-label">متون وكتب مكتملة</div>
+        </div>
+      </div>
+
+      <!-- التقرير الأسبوعي وإرسال واتساب -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📊 التقرير الأسبوعي واليومي الشامل (PDF)</div>
+          <span class="badge badge-info">جاهز للطباعة والمشاركة</span>
+        </div>
+
+        <div class="grid-2 no-print" style="margin-bottom:12px;">
+          <div class="field">
+            <label>رقم الهاتف (واتساب مع رمز الدولة)</label>
+            <input type="tel" class="input" id="waPhone" placeholder="مثال: 201012345678" oninput="saveWaSettings()" />
+          </div>
+          <div class="field" style="justify-content:flex-end;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; padding:9px 0;">
+              <input type="checkbox" id="waDailyReminder" onchange="saveWaSettings()" style="width:18px; height:18px;" />
+              <span>تفعيل التذكير اليومي بالإرسال</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="btn-row no-print" style="margin-top:0; margin-bottom:12px;">
+          <button class="btn btn-primary btn-sm" onclick="window.print()">🖨️ تحميل PDF / طباعة</button>
+          <button class="btn btn-outline btn-sm" onclick="copyWeeklyReport()">📋 نسخ التقرير</button>
+          <button class="btn btn-whatsapp btn-sm" onclick="sendWhatsApp('daily')">📅 إرسال تقرير اليوم</button>
+          <button class="btn btn-whatsapp btn-sm" onclick="sendWhatsApp('weekly')">📲 إرسال التقرير الأسبوعي</button>
+        </div>
+
+        <div class="report-preview" id="weeklyReportText"></div>
+      </div>
+
+      <!-- إدارة البيانات -->
+      <div class="card no-print">
+        <div class="card-header">
+          <div class="card-title">⚙️ إدارة البيانات</div>
+        </div>
+        <div class="btn-row" style="margin-top:0;">
+          <button class="btn btn-soft btn-sm" onclick="exportBackup()">⬇️ نسخ احتياطي (JSON)</button>
+          <button class="btn btn-danger btn-sm" onclick="resetAllData()">🗑️ إعادة ضبط جميع البيانات</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 4: التقويم ===================== -->
+    <section id="tab-calendar" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title" id="calMonthTitle">📅 التقويم الشهري</div>
+          <div style="display:flex; gap:6px;">
+            <button class="btn btn-soft btn-sm" onclick="shiftMonth(-1)">السابق</button>
+            <button class="btn btn-soft btn-sm" onclick="shiftMonth(1)">التالي</button>
+          </div>
+        </div>
+        <div class="cal-grid" id="calendarGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav no-print">
+    <button class="nav-btn active" data-tab="journey" onclick="switchTab('journey')">
+      <span class="icon">🧭</span>
+      <span>رحلتي</span>
+    </button>
+    <button class="nav-btn" data-tab="series" onclick="switchTab('series')">
+      <span class="icon">🎓</span>
+      <span>سلاسل</span>
+    </button>
+    <button class="nav-btn" data-tab="stats" onclick="switchTab('stats')">
+      <span class="icon">📊</span>
+      <span>الإحصائيات</span>
+    </button>
+    <button class="nav-btn" data-tab="calendar" onclick="switchTab('calendar')">
+      <span class="icon">📅</span>
+      <span>التقويم</span>
+    </button>
+  </nav>
+
+  <!-- Install Guide Modal -->
+  <div class="modal-backdrop" id="installModal" onclick="if(event.target===this) closeInstallModal()">
+    <div class="modal">
+      <h3>📲 تثبيت تطبيق زاد (ZAAD)</h3>
+      <ul>
+        <li><strong>Android (Chrome):</strong> اضغط على قائمة المتصفح (⋮) ثم اختر «تثبيت التطبيق» أو «الإضافة إلى الشاشة الرئيسية».</li>
+        <li><strong>iPhone / iPad (Safari):</strong> اضغط على زر المشاركة ثم اختر «إضافة إلى الشاشة الرئيسية».</li>
+        <li><strong>الكمبيوتر (Chrome / Edge):</strong> اضغط على أيقونة التثبيت في شريط العنوان أعلى المتصفح.</li>
+      </ul>
+      <button class="btn btn-primary" style="width:100%;" onclick="closeInstallModal()">حسناً</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'zaad_app_state_v1';
+
+    const IBADAT_LIST = [
+      { id: 'fajr', label: 'صلاة الفجر' },
+      { id: 'dhuhr', label: 'صلاة الظهر' },
+      { id: 'asr', label: 'صلاة العصر' },
+      { id: 'maghrib', label: 'صلاة المغرب' },
+      { id: 'isha', label: 'صلاة العشاء' },
+      { id: 'sunan', label: 'السنن الرواتب' },
+      { id: 'duha', label: 'صلاة الضحى' },
+      { id: 'qiyam', label: 'قيام الليل / الوتر' },
+      { id: 'azkar_morning', label: 'أذكار الصباح' },
+      { id: 'azkar_evening', label: 'أذكار المساء' },
+      { id: 'fasting', label: 'الصوم (إن وجد)' },
+      { id: 'kahf', label: 'سورة الكهف (الجمعة)' }
+    ];
+
+    const LEVEL1_PLAYLISTS = [
+      {
+        title: 'شرح الأربعين النووية - الشيخ ابن عثيمين',
+        desc: 'قائمة التشغيل الكاملة بجميع الدروس (القناة الرسمية)',
+        url: 'https://www.youtube.com/playlist?list=PLXS0usquloW_VC2gPb6nu1FFQTxWc1Ww_'
+      },
+      {
+        title: 'فوائد من شرح الأربعين النووية - مشروع كبار العلماء',
+        desc: 'مقاطع وفوائد منتقاة من الشرح',
+        url: 'https://www.youtube.com/playlist?list=PLXS0usquloW_wQRH6i07WVxTUOnUTXnQk'
+      },
+      {
+        title: 'شرح العقيدة الواسطية - الشيخ ابن عثيمين',
+        desc: 'قائمة التشغيل الكاملة (القناة الرسمية)',
+        url: 'https://www.youtube.com/playlist?list=PLXS0usquloW-IXuZTBpY8si9ZLeV7i3AV'
+      },
+      {
+        title: 'شرح العقيدة الواسطية (الشرح الأول) - قناة الفرقان',
+        desc: 'نسخة كاملة للشرح الأول',
+        url: 'https://www.youtube.com/playlist?list=PL6C71skKjoGu70g_RILh6zKjSdH_9wNNa'
+      },
+      {
+        title: 'شرح العقيدة الواسطية (الشرح الثاني) - قناة الفرقان',
+        desc: 'نسخة كاملة للشرح الثاني',
+        url: 'https://www.youtube.com/playlist?list=PL6C71skKjoGsSDKBl-6AY6D1-pfvBNdSh'
+      }
+    ];
+
+    function getTodayISO() {
+      const d = new Date();
+      return d.toISOString().slice(0, 10);
+    }
+
+    function formatHijri(dateObj) {
+      try {
+        return new Intl.DateTimeFormat('ar-SA-u-ca-islamic', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).format(dateObj);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function formatGregorian(dateObj) {
+      try {
+        return new Intl.DateTimeFormat('ar-EG', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).format(dateObj);
+      } catch (e) {
+        return dateObj.toISOString().slice(0, 10);
+      }
+    }
+
+    function formatDayName(dateObj) {
+      try {
+        return new Intl.DateTimeFormat('ar-EG', { weekday: 'long' }).format(dateObj);
+      } catch (e) {
+        return '';
+      }
+    }
+
+    function buildChallengeWeek(startIso) {
+      const start = new Date(startIso + 'T12:00:00');
+      const days = [];
+      for (let i = 0; i < 7; i++) {
+        const d = new Date(start);
+        d.setDate(start.getDate() + i);
+        days.push({
+          iso: d.toISOString().slice(0, 10),
+          dayName: formatDayName(d),
+          hijri: formatHijri(d),
+          gregorian: formatGregorian(d),
+          tasks: [
+            { text: 'مادة علمية 1', done: false },
+            { text: 'مادة علمية 2', done: false },
+            { text: 'مادة شرعية / عربية', done: false }
+          ]
+        });
+      }
+      return { startIso, days };
+    }
+
+    function defaultState() {
+      return {
+        lastActiveDate: getTodayISO(),
+        ibadat: {},
+        quranRead: { dailyPages: 0, totalPages: 0, khatmat: 0 },
+        quranMem: { startPage: 1, endPage: 604, currentPage: 1, doneToday: false },
+        trackers: {
+          hadith: { name: '', goal: 40, perm: 0, daily: 0, archive: [] },
+          fiqh: { name: '', goal: 0, perm: 0, daily: 0, archive: [] },
+          poetry: { name: '', goal: 0, perm: 0, daily: 0, archive: [] },
+          books: { name: '', goal: 0, perm: 0, daily: 0, archive: [] }
+        },
+        challenge: buildChallengeWeek('2026-12-19'),
+        whatsapp: { phone: '', dailyReminder: false, lastReminderDate: '' },
+        history: {}
+      };
+    }
+
+    let state = loadState();
+    let calOffset = 0;
+    let deferredPrompt = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed);
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      updateStatsUI();
+    }
+
+    function checkDailyRollover() {
+      const today = getTodayISO();
+      if (state.lastActiveDate !== today) {
+        state.history[state.lastActiveDate] = {
+          ibadatDone: Object.values(state.ibadat).filter(Boolean).length,
+          quranPages: state.quranRead.dailyPages
+        };
+        state.ibadat = {};
+        state.quranRead.dailyPages = 0;
+        state.quranMem.doneToday = false;
+        ['hadith', 'fiqh', 'poetry', 'books'].forEach(k => {
+          state.trackers[k].daily = 0;
+        });
+        state.lastActiveDate = today;
+        saveState();
+      }
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2400);
+    }
+
+    /* Navigation */
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById('tab-' + tab).classList.add('active');
+      document.querySelector('.nav-btn[data-tab="' + tab + '"]').classList.add('active');
+      if (tab === 'stats') updateStatsUI();
+      if (tab === 'calendar') renderCalendar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    /* Render Header Date */
+    function renderHeaderDate() {
+      const now = new Date();
+      document.getElementById('headerDate').textContent = `${formatDayName(now)} • ${formatHijri(now)}`;
+    }
+
+    /* Ibadat */
+    function renderIbadat() {
+      const grid = document.getElementById('ibadatGrid');
+      grid.innerHTML = '';
+      let doneCount = 0;
+      IBADAT_LIST.forEach(item => {
+        const isDone = !!state.ibadat[item.id];
+        if (isDone) doneCount++;
+        const div = document.createElement('div');
+        div.className = 'habit-item' + (isDone ? ' done' : '');
+        div.innerHTML = `<span class="circle-check">${isDone ? '✓' : ''}</span><span>${item.label}</span>`;
+        div.onclick = () => {
+          state.ibadat[item.id] = !state.ibadat[item.id];
+          saveState();
+          renderIbadat();
+        };
+        grid.appendChild(div);
+      });
+      const pct = Math.round((doneCount / IBADAT_LIST.length) * 100);
+      document.getElementById('ibadatProgressBadge').textContent = `${doneCount} / ${IBADAT_LIST.length}`;
+      document.getElementById('ibadatProgressBar').style.width = pct + '%';
+    }
+
+    /* Quran Read */
+    function renderQuranRead() {
+      document.getElementById('qrDailyPages').value = state.quranRead.dailyPages || 0;
+      document.getElementById('qrTotalPages').value = state.quranRead.totalPages || 0;
+      document.getElementById('qrKhatmat').value = state.quranRead.khatmat || 0;
+      document.getElementById('quranReadBadge').textContent = `${state.quranRead.dailyPages || 0} صفحة اليوم`;
+    }
+    function updateQuranRead() {
+      const newDaily = Math.max(0, parseInt(document.getElementById('qrDailyPages').value) || 0);
+      const diff = newDaily - (state.quranRead.dailyPages || 0);
+      state.quranRead.dailyPages = newDaily;
+      state.quranRead.totalPages = Math.max(0, (parseInt(document.getElementById('qrTotalPages').value) || 0) + (diff > 0 ? diff : 0));
+      state.quranRead.khatmat = Math.max(0, parseInt(document.getElementById('qrKhatmat').value) || 0);
+      document.getElementById('qrTotalPages').value = state.quranRead.totalPages;
+      document.getElementById('quranReadBadge').textContent = `${state.quranRead.dailyPages} صفحة اليوم`;
+      saveState();
+    }
+    function addQuranReadPages(n) {
+      state.quranRead.dailyPages = (state.quranRead.dailyPages || 0) + n;
+      state.quranRead.totalPages = (state.quranRead.totalPages || 0) + n;
+      saveState();
+      renderQuranRead();
+    }
+    function resetQuranReadDaily() {
+      state.quranRead.dailyPages = 0;
+      saveState();
+      renderQuranRead();
+      showToast('تم تصفير ورد القراءة اليومي');
+    }
+
+    /* Quran Memorization */
+    function renderQuranMem() {
+      const qm = state.quranMem;
+      document.getElementById('qmStartPage').value = qm.startPage;
+      document.getElementById('qmEndPage').value = qm.endPage;
+      document.getElementById('qmCurrentPage').value = qm.currentPage;
+
+      const total = Math.max(1, (qm.endPage - qm.startPage) + 1);
+      const done = Math.max(0, Math.min(total, qm.currentPage - qm.startPage));
+      const pct = Math.round((done / total) * 100);
+      document.getElementById('qmProgressBar').style.width = pct + '%';
+      document.getElementById('qmProgressText').textContent = `${pct}% مكتمل (${done} من ${total} وجه)`;
+      document.getElementById('qmTodayDoneText').textContent = qm.doneToday ? '✅ تم إتمام وجه اليوم' : 'في انتظار إتمام وجه اليوم';
+
+      const nearEnd = qm.currentPage - 1;
+      const nearStart = Math.max(qm.startPage, nearEnd - 4);
+      document.getElementById('qmNearReview').textContent =
+        nearEnd >= qm.startPage ? `من صفحة ${nearStart} إلى صفحة ${nearEnd}` : 'لا يوجد ماضٍ قريب بعد';
+
+      const farEnd = nearStart - 1;
+      document.getElementById('qmFarReview').textContent =
+        farEnd >= qm.startPage ? `من صفحة ${qm.startPage} إلى صفحة ${farEnd}` : 'لا يوجد ماضٍ بعيد بعد';
+    }
+    function updateQuranMem() {
+      state.quranMem.startPage = Math.max(1, parseInt(document.getElementById('qmStartPage').value) || 1);
+      state.quranMem.endPage = Math.max(state.quranMem.startPage, parseInt(document.getElementById('qmEndPage').value) || 604);
+      state.quranMem.currentPage = Math.max(state.quranMem.startPage, parseInt(document.getElementById('qmCurrentPage').value) || state.quranMem.startPage);
+      saveState();
+      renderQuranMem();
+    }
+    function completeQuranMemPage() {
+      if (state.quranMem.currentPage <= state.quranMem.endPage) {
+        state.quranMem.currentPage += 1;
+        state.quranMem.doneToday = true;
+        saveState();
+        renderQuranMem();
+        showToast('ما شاء الله! تم إتمام وجه اليوم وتحديث المراجعة');
+      } else {
+        showToast('لقد أتممت النطاق المحدد بالكامل!');
+      }
+    }
+    function prevQuranMemPage() {
+      if (state.quranMem.currentPage > state.quranMem.startPage) {
+        state.quranMem.currentPage -= 1;
+        saveState();
+        renderQuranMem();
+      }
+    }
+
+    /* Parallel Trackers: Hadith, Fiqh, Poetry, Books */
+    function renderTracker(key) {
+      const t = state.trackers[key];
+      document.getElementById(key + 'Name').value = t.name || '';
+      document.getElementById(key + 'Goal').value = t.goal || '';
+      document.getElementById(key + 'Perm').value = t.perm || 0;
+      document.getElementById(key + 'Daily').value = t.daily || 0;
+
+      const goal = parseInt(t.goal) || 0;
+      const perm = parseInt(t.perm) || 0;
+      const pct = goal > 0 ? Math.min(100, Math.round((perm / goal) * 100)) : 0;
+      document.getElementById(key + 'Badge').textContent = `${pct}%`;
+      document.getElementById(key + 'Bar').style.width = pct + '%';
+
+      const finishBtn = document.getElementById(key + 'FinishBtn');
+      const canFinish = (t.name || '').trim().length > 0 && goal > 0 && perm >= goal;
+      finishBtn.disabled = !canFinish;
+
+      const archEl = document.getElementById(key + 'Archive');
+      if (!t.archive || t.archive.length === 0) {
+        archEl.innerHTML = `<div class="archive-empty">لا توجد عناصر مكتملة بعد.</div>`;
+      } else {
+        archEl.innerHTML = t.archive.map(item => `
+          <div class="archive-item">
+            <span>✅ <strong>${item.name}</strong> (${item.goal})</span>
+            <span style="color:var(--text-muted); font-size:0.75rem;">${item.date}</span>
+          </div>
+        `).join('');
+      }
+    }
+    function saveTrackerMeta(key) {
+      state.trackers[key].name = document.getElementById(key + 'Name').value;
+      state.trackers[key].goal = Math.max(0, parseInt(document.getElementById(key + 'Goal').value) || 0);
+      saveState();
+      renderTracker(key);
+    }
+    function saveTrackerPerm(key) {
+      state.trackers[key].perm = Math.max(0, parseInt(document.getElementById(key + 'Perm').value) || 0);
+      saveState();
+      renderTracker(key);
+    }
+    function saveTrackerDaily(key) {
+      const t = state.trackers[key];
+      const newDaily = Math.max(0, parseInt(document.getElementById(key + 'Daily').value) || 0);
+      const diff = newDaily - (t.daily || 0);
+      t.daily = newDaily;
+      t.perm = Math.max(0, (t.perm || 0) + diff);
+      saveState();
+      renderTracker(key);
+    }
+    function incTracker(key, n) {
+      const t = state.trackers[key];
+      t.daily = (t.daily || 0) + n;
+      t.perm = (t.perm || 0) + n;
+      saveState();
+      renderTracker(key);
+    }
+    function resetTrackerDaily(key) {
+      state.trackers[key].daily = 0;
+      saveState();
+      renderTracker(key);
+      showToast('تم تصفير اليومي فقط مع بقاء المحفوظ الدائم');
+    }
+    function finishTracker(key) {
+      const t = state.trackers[key];
+      const goal = parseInt(t.goal) || 0;
+      const perm = parseInt(t.perm) || 0;
+      if (!t.name.trim() || goal <= 0 || perm < goal) {
+        showToast('لا يمكن الإنهاء قبل وصول الدائم للهدف الكلي');
+        return;
+      }
+      t.archive = t.archive || [];
+      t.archive.unshift({
+        name: t.name.trim(),
+        goal: goal,
+        date: formatHijri(new Date()) || getTodayISO()
+      });
+      t.name = '';
+      t.goal = 0;
+      t.perm = 0;
+      t.daily = 0;
+      saveState();
+      renderTracker(key);
+      showToast('مبارك! تم حفظ الإنجاز في السجل الدائم وبدء عنصر جديد');
+    }
+
+    /* Series: Weekly Challenge */
+    function renderChallenge() {
+      const ch = state.challenge;
+      if (!ch || !ch.days || ch.days.length === 0) {
+        state.challenge = buildChallengeWeek('2026-12-19');
+      }
+      const first = state.challenge.days[0];
+      const last = state.challenge.days[6];
+      document.getElementById('challengeRangeLabel').textContent =
+        `من ${first.dayName} ${first.hijri} (${first.gregorian}) إلى ${last.dayName} ${last.hijri}`;
+
+      const tbody = document.getElementById('challengeBody');
+      tbody.innerHTML = '';
+      state.challenge.days.forEach((day, dIdx) => {
+        const tr = document.createElement('tr');
+        let html = `<td class="day-cell">
+          <span class="day-name">${day.dayName}</span>
+          <span class="day-date">${day.hijri}</span>
+          <span class="day-date">${day.gregorian}</span>
+        </td>`;
+        day.tasks.forEach((task, tIdx) => {
+          html += `<td>
+            <div class="task-cell-inner">
+              <span class="circle-check ${task.done ? 'checked' : ''}" onclick="toggleChallengeTask(${dIdx},${tIdx})">${task.done ? '✓' : ''}</span>
+              <input class="task-input" value="${(task.text || '').replace(/"/g, '&quot;')}" onchange="editChallengeTask(${dIdx},${tIdx},this.value)" />
+            </div>
+          </td>`;
+        });
+        tr.innerHTML = html;
+        tbody.appendChild(tr);
+      });
+    }
+    function toggleChallengeTask(dIdx, tIdx) {
+      const t = state.challenge.days[dIdx].tasks[tIdx];
+      t.done = !t.done;
+      saveState();
+      renderChallenge();
+    }
+    function editChallengeTask(dIdx, tIdx, val) {
+      state.challenge.days[dIdx].tasks[tIdx].text = val;
+      saveState();
+    }
+    function startNewChallengeWeek() {
+      state.challenge = buildChallengeWeek(getTodayISO());
+      saveState();
+      renderChallenge();
+      showToast('تم بدء أسبوع تحدٍ جديد من تاريخ اليوم!');
+    }
+
+    /* Series: Playlists */
+    function renderPlaylists() {
+      const container = document.getElementById('playlistsContainer');
+      container.innerHTML = LEVEL1_PLAYLISTS.map(p => `
+        <div class="playlist-item">
+          <div class="playlist-info">
+            <h4>${p.title}</h4>
+            <p>${p.desc}</p>
+          </div>
+          <a href="${p.url}" target="_blank" rel="noopener" class="btn btn-primary btn-sm">▶ فتح القائمة</a>
+        </div>
+      `).join('');
+    }
+
+    /* Stats & Reports */
+    function generateReportText(type) {
+      const todayStr = `${formatDayName(new Date())} - ${formatHijri(new Date())} (${formatGregorian(new Date())})`;
+      const doneIbadat = IBADAT_LIST.filter(i => state.ibadat[i.id]).map(i => i.label);
+      const pendingIbadat = IBADAT_LIST.filter(i => !state.ibadat[i.id]).map(i => i.label);
+
+      let chDone = 0, chTotal = 0;
+      const chPendingList = [];
+      state.challenge.days.forEach(d => {
+        d.tasks.forEach(t => {
+          chTotal++;
+          if (t.done) chDone++;
+          else if (type === 'weekly') chPendingList.push(`${d.dayName}: ${t.text}`);
+        });
+      });
+
+      const lines = [];
+      lines.push(type === 'daily' ? `📅 التقرير اليومي - تطبيق زاد (ZAAD)` : `📊 التقرير الأسبوعي الشامل - تطبيق زاد (ZAAD)`);
+      lines.push(`التاريخ: ${todayStr}`);
+      lines.push(`━━━━━━━━━━━━━━━━━━`);
+      lines.push(`🕌 العبادات اليومية (${doneIbadat.length}/${IBADAT_LIST.length}):`);
+      lines.push(`• المنجز: ${doneIbadat.length ? doneIbadat.join('، ') : 'لا يوجد بعد'}`);
+      lines.push(`• غير المنجز: ${pendingIbadat.length ? pendingIbadat.join('، ') : 'مكتملة جميعاً ما شاء الله!'}`);
+      lines.push(``);
+      lines.push(`📖 القرآن الكريم:`);
+      lines.push(`• تلاوة اليوم: ${state.quranRead.dailyPages || 0} صفحة | الإجمالي: ${state.quranRead.totalPages || 0} | الختمات: ${state.quranRead.khatmat || 0}`);
+      lines.push(`• حفظ القرآن: صفحة ${state.quranMem.currentPage} (النطاق ${state.quranMem.startPage}-${state.quranMem.endPage}) | حالة اليوم: ${state.quranMem.doneToday ? 'مكتمل ✅' : 'لم يتم بعد'}`);
+      lines.push(``);
+      lines.push(`📚 المتون والقصائد والكتب:`);
+      const labelMap = { hadith: 'الحديث', fiqh: 'المتون الفقهية', poetry: 'القصائد الشعرية', books: 'الكتب' };
+      ['hadith', 'fiqh', 'poetry', 'books'].forEach(k => {
+        const t = state.trackers[k];
+        lines.push(`• ${labelMap[k]}: ${t.name || 'غير محدد'} | دائم: ${t.perm}/${t.goal} | اليوم: ${t.daily} | مكتمل بالسجل: ${(t.archive || []).length}`);
+      });
+      lines.push(``);
+      lines.push(`🔥 أسبوع التحدي: ${chDone} من ${chTotal} مهمة منجزة`);
+      if (type === 'weekly' && chPendingList.length) {
+        lines.push(`• مهام متبقية: ${chPendingList.slice(0, 6).join('، ')}${chPendingList.length > 6 ? '...' : ''}`);
+      }
+      lines.push(`━━━━━━━━━━━━━━━━━━`);
+      lines.push(`تطبيق ZAAD | زاد – رفيق رحلتك نحو الأفضل`);
+      return lines.join('\n');
+    }
+
+    function updateStatsUI() {
+      const doneCount = IBADAT_LIST.filter(i => state.ibadat[i.id]).length;
+      document.getElementById('statIbadat').textContent = Math.round((doneCount / IBADAT_LIST.length) * 100) + '%';
+
+      let chDone = 0, chTotal = 0;
+      state.challenge.days.forEach(d => d.tasks.forEach(t => { chTotal++; if (t.done) chDone++; }));
+      document.getElementById('statChallenge').textContent = `${chDone}/${chTotal}`;
+      document.getElementById('statQuranPages').textContent = state.quranRead.totalPages || 0;
+
+      const archTotal = ['hadith', 'fiqh', 'poetry', 'books'].reduce((acc, k) => acc + (state.trackers[k].archive?.length || 0), 0);
+      document.getElementById('statArchived').textContent = archTotal;
+
+      document.getElementById('waPhone').value = state.whatsapp.phone || '';
+      document.getElementById('waDailyReminder').checked = !!state.whatsapp.dailyReminder;
+      document.getElementById('weeklyReportText').textContent = generateReportText('weekly');
+    }
+
+    function saveWaSettings() {
+      state.whatsapp.phone = document.getElementById('waPhone').value.replace(/[^\d]/g, '');
+      state.whatsapp.dailyReminder = document.getElementById('waDailyReminder').checked;
+      saveState();
+    }
+
+    function copyWeeklyReport() {
+      const text = generateReportText('weekly');
+      navigator.clipboard.writeText(text).then(() => showToast('تم نسخ التقرير بنجاح!'));
+    }
+
+    function sendWhatsApp(type) {
+      const phone = (state.whatsapp.phone || '').replace(/[^\d]/g, '');
+      if (!phone) {
+        showToast('أضف رقم الهاتف (واتساب) أولاً مع رمز الدولة');
+        document.getElementById('waPhone').focus();
+        return;
+      }
+      const msg = encodeURIComponent(generateReportText(type));
+      window.open(`https://wa.me/${phone}?text=${msg}`, '_blank');
+    }
+
+    function checkDailyReminder() {
+      const today = getTodayISO();
+      if (state.whatsapp.dailyReminder && state.whatsapp.lastReminderDate !== today) {
+        document.getElementById('dailyReminderBanner').classList.add('show');
+      }
+    }
+    function dismissReminder() {
+      state.whatsapp.lastReminderDate = getTodayISO();
+      saveState();
+      document.getElementById('dailyReminderBanner').classList.remove('show');
+    }
+
+    /* Backup & Reset */
+    function exportBackup() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `zaad-backup-${getTodayISO()}.json`;
+      a.click();
+      showToast('تم تحميل النسخة الاحتياطية');
+    }
+    function resetAllData() {
+      if (confirm('هل أنت متأكد من إعادة ضبط جميع البيانات؟ لا يمكن التراجع عن ذلك.')) {
+        localStorage.removeItem(STORAGE_KEY);
+        state = defaultState();
+        initUI();
+        showToast('تمت إعادة ضبط البيانات بنجاح');
+      }
+    }
+
+    /* Calendar */
+    function renderCalendar() {
+      const now = new Date();
+      const target = new Date(now.getFullYear(), now.getMonth() + calOffset, 1);
+      const year = target.getFullYear();
+      const month = target.getMonth();
+      const title = new Intl.DateTimeFormat('ar-EG', { month: 'long', year: 'numeric' }).format(target);
+      document.getElementById('calMonthTitle').textContent = `📅 ${title}`;
+
+      const grid = document.getElementById('calendarGrid');
+      grid.innerHTML = ['سبت', 'أحد', 'إثنين', 'ثلاثاء', 'أربعاء', 'خميس', 'جمعة']
+        .map(d => `<div class="cal-head">${d}</div>`).join('');
+
+      const firstDayJs = target.getDay(); // 0=Sun..6=Sat
+      const startOffset = (firstDayJs + 1) % 7; // Saturday first
+      for (let i = 0; i < startOffset; i++) {
+        grid.innerHTML += `<div class="cal-day empty"></div>`;
+      }
+
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const todayIso = getTodayISO();
+      for (let d = 1; d <= daysInMonth; d++) {
+        const dt = new Date(year, month, d);
+        const iso = dt.toISOString().slice(0, 10);
+        const isToday = iso === todayIso;
+        const hasHistory = !!state.history[iso] || (isToday && Object.values(state.ibadat).some(Boolean));
+        grid.innerHTML += `<div class="cal-day ${isToday ? 'today' : ''}">
+          <span>${d}</span>
+          ${hasHistory ? '<span class="cal-dot"></span>' : ''}
+        </div>`;
+      }
+    }
+    function shiftMonth(delta) {
+      calOffset += delta;
+      renderCalendar();
+    }
+
+    /* PWA Service Worker (Real file for Android WebAPK / Chrome Install) */
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+      });
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+      } else {
+        document.getElementById('installModal').classList.add('open');
+      }
+    }
+    function closeInstallModal() {
+      document.getElementById('installModal').classList.remove('open');
+    }
+
+    /* Init */
+    function initUI() {
+      checkDailyRollover();
+      renderHeaderDate();
+      renderIbadat();
+      renderQuranRead();
+      renderQuranMem();
+      ['hadith', 'fiqh', 'poetry', 'books'].forEach(renderTracker);
+      renderChallenge();
+      renderPlaylists();
+      updateStatsUI();
+      renderCalendar();
+      checkDailyReminder();
+    }
+
+    initUI();
+  </script>
+</body>
+</html>

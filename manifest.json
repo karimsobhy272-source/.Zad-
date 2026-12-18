@@ -1,0 +1,28 @@
+{
+  "name": "ZAAD | زاد – رفيق رحلتك نحو الأفضل",
+  "short_name": "زاد - ZAAD",
+  "description": "رفيقك اليومي لحفظ القرآن والمتون والعبادات والسلاسل العلمية، بتقارير PDF ومشاركة فورية عبر واتساب.",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f4f7f5",
+  "theme_color": "#0f5132",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
